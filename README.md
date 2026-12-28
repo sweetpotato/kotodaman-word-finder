@@ -1,16 +1,13 @@
-# React + Vite
+# これは何？
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+[カードゲームコトダマン](https://www.daiso-syuppan.com/kotodaman/)向けのウェブアプリです。場と手札のひらがなを入力すると、それらで作れることばを探します。
 
-Currently, two official plugins are available:
+辞書は「[ことののみこん](https://kotononomicon.vercel.app/)」さんと[同じもの](https://github.com/kotodaman-unofficial/dictionary)を使っています。
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+GitHub Pages でウェブアプリを公開しています。公開ページは次の URL です。
 
-## React Compiler
+https://sweetpotato.github.io/kotodaman-word-finder/
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 連絡先
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+すいーとポテト &lt;sweetpotato DOT quarter PLUS github AT gmail DOT com&gt;
