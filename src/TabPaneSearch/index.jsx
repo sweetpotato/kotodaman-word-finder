@@ -58,7 +58,13 @@ function TabPaneSearch() {
                   <td>{e[0].length}</td>
                   <td>{countPicks(hand, e[0])}</td>
                   <td>{e[0]}</td>
-                  <td>{e[3].join(', ')}</td>
+                  <td>
+                    <ul className="mb-0">
+                      {e[3].map((t) => (
+                        <li>{t}</li>
+                      ))}
+                    </ul>
+                  </td>
                   <td>
                     <Button
                       size="sm"
