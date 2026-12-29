@@ -1,9 +1,9 @@
-import kotodamanFinder from '@kotodaman-unofficial/dictionary'
+import words from '@kotodaman-unofficial/dictionary/dist/words.json'
 import TrishNode from './trish'
 
 const trishRoot = new TrishNode()
 
-for (const entry of kotodamanFinder.words) {
+for (const entry of words) {
   trishRoot.add(entry[0], entry)
 }
 
