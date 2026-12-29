@@ -1,66 +1,18 @@
-import { useDeferredValue, useState } from 'react'
-import { Button, FloatingLabel, FormControl, Table } from 'react-bootstrap'
+import { Button, Table } from 'react-bootstrap'
 import { findWords } from '../utils/dict'
-import { callWord, countPicks, normalizeKana } from '../utils/kana'
+import { countPicks, normalizeKana } from '../utils/kana'
+import useFormKana from './FormKana'
 
 function TabPaneSearch() {
-  const [field, setField] = useState('')
-  const [hand, setHand] = useState('')
-  const deferredField = useDeferredValue(field)
-  const deferredHand = useDeferredValue(hand)
-
-  function handleChangeField(e) {
-    setField(e.currentTarget.value)
-  }
-
-  function handleChangeHand(e) {
-    setHand(e.currentTarget.value)
-  }
-
-  function handleClickClear() {
-    setField('')
-    setHand('')
-  }
+  const [deferredField, deferredHand, call, renderFormKana] = useFormKana()
 
   function handleClickCall(word) {
-    const [newField, newHand] = callWord(deferredField, deferredHand, word)
-    setField(newField)
-    setHand(newHand)
+    call(word)
   }
-
-  // 空配列は true になることに注意
-  const isValidField = !!normalizeKana(field)
-  const isValidHand = !!normalizeKana(hand)
 
   return (
     <>
-      <div className="m-2">
-        <div className="mb-2">
-          <FloatingLabel controlId="field" label="場のひらがな (順序自由)">
-            <FormControl
-              isValid={field !== '' && isValidField}
-              isInvalid={field !== '' && !isValidField}
-              value={field}
-              onChange={handleChangeField}
-            />
-          </FloatingLabel>
-        </div>
-        <div className="mt-2 mb-2">
-          <FloatingLabel controlId="hand" label="手札のひらがな (順序自由)">
-            <FormControl
-              isValid={hand !== '' && isValidHand}
-              isInvalid={hand !== '' && !isValidHand}
-              value={hand}
-              onChange={handleChangeHand}
-            />
-          </FloatingLabel>
-        </div>
-        <div className="mt-2">
-          <Button variant="outline-danger" onClick={handleClickClear}>
-            場と手札をクリア
-          </Button>
-        </div>
-      </div>
+      {renderFormKana()}
       <Table bordered striped hover>
         <thead>
           <tr>
