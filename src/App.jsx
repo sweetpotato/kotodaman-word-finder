@@ -7,8 +7,7 @@ import {
   Table,
   Tabs,
 } from 'react-bootstrap'
-import kotodamanFinder from '@kotodaman-unofficial/dictionary'
-import findWords from './utils/dict'
+import { countWords, findWords } from './utils/dict'
 import { callWord, countPicks, normalizeKana } from './utils/kana'
 
 function App() {
@@ -158,7 +157,7 @@ function App() {
             </a>
             を使っています。
           </p>
-          <p>ことばの数: {kotodamanFinder.words.length}</p>
+          <p>ことばの数: {countWords()}</p>
           <h2>連絡先</h2>
           <h3>リポジトリ</h3>
           <p>

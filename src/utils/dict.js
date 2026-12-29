@@ -7,6 +7,10 @@ for (const entry of words) {
   trishRoot.add(entry[0], entry)
 }
 
+function countWords() {
+  return words.length
+}
+
 function findWords(kanaStr) {
   const results = new Set()
   for (const s of trishRoot.get(kanaStr)) {
@@ -17,4 +21,4 @@ function findWords(kanaStr) {
   return results
 }
 
-export default findWords
+export { countWords, findWords }
