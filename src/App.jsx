@@ -2,7 +2,6 @@ import { useDeferredValue, useId, useState } from 'react'
 import {
   Button,
   FloatingLabel,
-  Form,
   FormControl,
   Tab,
   Table,
@@ -49,7 +48,7 @@ function App() {
       <h1 className="m-2">CGコトダマン ことば検索</h1>
       <Tabs defaultActiveKey="search">
         <Tab eventKey="search" title="検索">
-          <Form className="m-2">
+          <div className="m-2">
             <div className="mb-2">
               <FloatingLabel
                 controlId={idField}
@@ -81,7 +80,7 @@ function App() {
                 場と手札をクリア
               </Button>
             </div>
-          </Form>
+          </div>
           <Table bordered striped hover>
             <thead>
               <tr>
