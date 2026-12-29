@@ -121,7 +121,7 @@ function App() {
                     return 0
                   })
                   .map((e) => (
-                    <tr key={e[0]}>
+                    <tr key={e[0]} aria-label={e[0]}>
                       <td>{e[0].length}</td>
                       <td>{countPicks(deferredHand, e[0])}</td>
                       <td>{e[0]}</td>

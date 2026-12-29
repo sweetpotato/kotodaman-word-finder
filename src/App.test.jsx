@@ -54,8 +54,75 @@ test('手札を入力', async () => {
   const { getByRole, getTextbox } = defaultRender()
 
   await user.type(getTextbox('手札のひらがな (順序自由)'), 'かいたい')
-  const tbody = within(getByRole('table')).getAllByRole('rowgroup')[1]
-  await waitFor(() =>
-    expect(within(tbody).getAllByRole('row').length).toBeGreaterThan(0),
-  )
+  let tbody
+  await waitFor(() => {
+    tbody = within(getByRole('table')).getAllByRole('rowgroup')[1]
+    expect(within(tbody).getAllByRole('row').length).toBeGreaterThan(0)
+  })
+
+  // 適当にことばをチェック
+  let row
+  row = within(tbody).getByRole('row', { name: 'いかだい' })
+  expect(row).toBeVisible()
+  expect(within(row).getAllByRole('cell')[0]).toHaveTextContent('4')
+  expect(within(row).getAllByRole('cell')[1]).toHaveTextContent('0')
+  row = within(tbody).getByRole('row', { name: 'かいたい' })
+  expect(row).toBeVisible()
+  expect(within(row).getAllByRole('cell')[0]).toHaveTextContent('4')
+  expect(within(row).getAllByRole('cell')[1]).toHaveTextContent('0')
+  row = within(tbody).getByRole('row', { name: 'いかだ' })
+  expect(row).toBeVisible()
+  expect(within(row).getAllByRole('cell')[0]).toHaveTextContent('3')
+  expect(within(row).getAllByRole('cell')[1]).toHaveTextContent('0')
+  row = within(tbody).getByRole('row', { name: 'かいい' })
+  expect(row).toBeVisible()
+  expect(within(row).getAllByRole('cell')[0]).toHaveTextContent('3')
+  expect(within(row).getAllByRole('cell')[1]).toHaveTextContent('0')
+  row = within(tbody).getByRole('row', { name: 'いい' })
+  expect(row).toBeVisible()
+  expect(within(row).getAllByRole('cell')[0]).toHaveTextContent('2')
+  expect(within(row).getAllByRole('cell')[1]).toHaveTextContent('0')
+  row = within(tbody).getByRole('row', { name: 'かた' })
+  expect(row).toBeVisible()
+  expect(within(row).getAllByRole('cell')[0]).toHaveTextContent('2')
+  expect(within(row).getAllByRole('cell')[1]).toHaveTextContent('0')
+
+  const rowIkada = within(tbody).getByRole('row', { name: 'いかだ' })
+  expect(within(rowIkada).getAllByRole('cell')[0]).toHaveTextContent('3')
+  expect(within(rowIkada).getAllByRole('cell')[1]).toHaveTextContent('0')
+  expect(within(rowIkada).getAllByRole('cell')[2]).toHaveTextContent('いかだ')
+
+  await user.click(within(rowIkada).getByRole('button'))
+
+  expect(getTextbox('場のひらがな (順序自由)')).toHaveValue('いかた')
+  expect(getTextbox('手札のひらがな (順序自由)')).toHaveValue('い')
+
+  // さっきと同じことばをチェック
+  await waitFor(() => {
+    tbody = within(getByRole('table')).getAllByRole('rowgroup')[1]
+    row = within(tbody).getByRole('row', { name: 'いかだい' })
+    expect(within(row).getAllByRole('cell')[1]).toHaveTextContent('3')
+  })
+  expect(within(row).getAllByRole('cell')[0]).toHaveTextContent('4')
+
+  row = within(tbody).getByRole('row', { name: 'かいたい' })
+  expect(row).toBeVisible()
+  expect(within(row).getAllByRole('cell')[0]).toHaveTextContent('4')
+  expect(within(row).getAllByRole('cell')[1]).toHaveTextContent('3')
+  row = within(tbody).getByRole('row', { name: 'いかだ' })
+  expect(row).toBeVisible()
+  expect(within(row).getAllByRole('cell')[0]).toHaveTextContent('3')
+  expect(within(row).getAllByRole('cell')[1]).toHaveTextContent('2')
+  row = within(tbody).getByRole('row', { name: 'かいい' })
+  expect(row).toBeVisible()
+  expect(within(row).getAllByRole('cell')[0]).toHaveTextContent('3')
+  expect(within(row).getAllByRole('cell')[1]).toHaveTextContent('2')
+  row = within(tbody).getByRole('row', { name: 'いい' })
+  expect(row).toBeVisible()
+  expect(within(row).getAllByRole('cell')[0]).toHaveTextContent('2')
+  expect(within(row).getAllByRole('cell')[1]).toHaveTextContent('1')
+  row = within(tbody).getByRole('row', { name: 'かた' })
+  expect(row).toBeVisible()
+  expect(within(row).getAllByRole('cell')[0]).toHaveTextContent('2')
+  expect(within(row).getAllByRole('cell')[1]).toHaveTextContent('2')
 })
