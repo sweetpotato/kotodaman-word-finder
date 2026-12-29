@@ -4,7 +4,7 @@ import { countPicks, normalizeKana } from '../utils/kana'
 import useFormKana from './FormKana'
 
 function TabPaneSearch() {
-  const [deferredField, deferredHand, call, renderFormKana] = useFormKana()
+  const [field, hand, call, renderFormKana] = useFormKana()
 
   function handleClickCall(word) {
     call(word)
@@ -24,13 +24,13 @@ function TabPaneSearch() {
           </tr>
         </thead>
         <tbody>
-          {normalizeKana(deferredField + deferredHand) &&
-            [...findWords(deferredField + deferredHand).values()]
+          {normalizeKana(field + hand) &&
+            [...findWords(field + hand).values()]
               .sort((a, b) => {
                 // 手札を多く消費できる言葉ほど上へ。
                 // 手札の消費数は 長さ - ピック で計算できる。
-                const picksA = countPicks(deferredHand, a[0])
-                const picksB = countPicks(deferredHand, b[0])
+                const picksA = countPicks(hand, a[0])
+                const picksB = countPicks(hand, b[0])
                 const consumeA = a[0].length - picksA
                 const consumeB = b[0].length - picksB
                 const diffConsume = consumeB - consumeA
@@ -56,7 +56,7 @@ function TabPaneSearch() {
               .map((e) => (
                 <tr key={e[0]} aria-label={e[0]}>
                   <td>{e[0].length}</td>
-                  <td>{countPicks(deferredHand, e[0])}</td>
+                  <td>{countPicks(hand, e[0])}</td>
                   <td>{e[0]}</td>
                   <td>{e[3].join(', ')}</td>
                   <td>

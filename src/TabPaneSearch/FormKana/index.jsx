@@ -5,8 +5,6 @@ import { callWord, normalizeKana } from '../../utils/kana'
 function useFormKana() {
   const [field, setField] = useState('')
   const [hand, setHand] = useState('')
-  const deferredField = useDeferredValue(field)
-  const deferredHand = useDeferredValue(hand)
 
   function handleChangeField(e) {
     setField(e.currentTarget.value)
@@ -61,7 +59,7 @@ function useFormKana() {
     </div>
   )
 
-  return [deferredField, deferredHand, call, render]
+  return [useDeferredValue(field), useDeferredValue(hand), call, render]
 }
 
 export default useFormKana
