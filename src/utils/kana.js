@@ -48,7 +48,7 @@ function normalizeKana(s) {
   }
 
   // あいうえお順にして文字数を数える
-  const sortedKanaChars = normalizedKanaChars.toSorted()
+  const sortedKanaChars = normalizedKanaChars.slice().sort()
   const result = []
   let prevChar = sortedKanaChars.shift()
   let count = 1
