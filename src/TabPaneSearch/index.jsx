@@ -4,11 +4,7 @@ import { countPicks, normalizeKana } from '../utils/kana'
 import useFormKana from './FormKana'
 
 function TabPaneSearch() {
-  const [field, hand, call, renderFormKana] = useFormKana()
-
-  function handleClickCall(word) {
-    call(word)
-  }
+  const [field, hand, handleClickCall, renderFormKana] = useFormKana()
 
   return (
     <>
@@ -61,7 +57,7 @@ function TabPaneSearch() {
                   <td>
                     <ul className="mb-0">
                       {e[3].map((t) => (
-                        <li>{t}</li>
+                        <li key={t}>{t}</li>
                       ))}
                     </ul>
                   </td>
