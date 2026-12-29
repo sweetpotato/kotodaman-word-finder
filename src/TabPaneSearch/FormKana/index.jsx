@@ -6,6 +6,20 @@ function useFormKana() {
   const [field, setField] = useState('')
   const [hand, setHand] = useState('')
 
+  const call = (word) => {
+    const [newField, newHand] = callWord(field, hand, word)
+    setField(newField)
+    setHand(newHand)
+  }
+
+  const render = () => (
+    <FormKana field={field} hand={hand} setField={setField} setHand={setHand} />
+  )
+
+  return [useDeferredValue(field), useDeferredValue(hand), call, render]
+}
+
+function FormKana({ field, hand, setField, setHand }) {
   function handleChangeField(e) {
     setField(e.currentTarget.value)
   }
@@ -23,13 +37,7 @@ function useFormKana() {
   const isValidField = !!normalizeKana(field)
   const isValidHand = !!normalizeKana(hand)
 
-  const call = (word) => {
-    const [newField, newHand] = callWord(field, hand, word)
-    setField(newField)
-    setHand(newHand)
-  }
-
-  const render = () => (
+  return (
     <div className="m-2">
       <div className="mb-2">
         <FloatingLabel controlId="field" label="場のひらがな (順序自由)">
@@ -58,8 +66,6 @@ function useFormKana() {
       </div>
     </div>
   )
-
-  return [useDeferredValue(field), useDeferredValue(hand), call, render]
 }
 
 export default useFormKana
