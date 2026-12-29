@@ -1,4 +1,4 @@
-import { useDeferredValue, useId, useState } from 'react'
+import { useDeferredValue, useState } from 'react'
 import { Button, FloatingLabel, FormControl, Table } from 'react-bootstrap'
 import { findWords } from '../utils/dict'
 import { callWord, countPicks, normalizeKana } from '../utils/kana'
@@ -8,9 +8,6 @@ function TabPaneSearch() {
   const [hand, setHand] = useState('')
   const deferredField = useDeferredValue(field)
   const deferredHand = useDeferredValue(hand)
-
-  const idField = useId()
-  const idHand = useId()
 
   function handleChangeField(e) {
     setField(e.currentTarget.value)
@@ -39,7 +36,7 @@ function TabPaneSearch() {
     <>
       <div className="m-2">
         <div className="mb-2">
-          <FloatingLabel controlId={idField} label="場のひらがな (順序自由)">
+          <FloatingLabel controlId="field" label="場のひらがな (順序自由)">
             <FormControl
               isValid={field !== '' && isValidField}
               isInvalid={field !== '' && !isValidField}
@@ -49,7 +46,7 @@ function TabPaneSearch() {
           </FloatingLabel>
         </div>
         <div className="mt-2 mb-2">
-          <FloatingLabel controlId={idHand} label="手札のひらがな (順序自由)">
+          <FloatingLabel controlId="hand" label="手札のひらがな (順序自由)">
             <FormControl
               isValid={hand !== '' && isValidHand}
               isInvalid={hand !== '' && !isValidHand}
