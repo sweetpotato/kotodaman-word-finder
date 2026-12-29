@@ -6,20 +6,6 @@ function useFormKana() {
   const [field, setField] = useState('')
   const [hand, setHand] = useState('')
 
-  const call = (word) => {
-    const [newField, newHand] = callWord(field, hand, word)
-    setField(newField)
-    setHand(newHand)
-  }
-
-  const render = () => (
-    <FormKana field={field} hand={hand} setField={setField} setHand={setHand} />
-  )
-
-  return [useDeferredValue(field), useDeferredValue(hand), call, render]
-}
-
-function FormKana({ field, hand, setField, setHand }) {
   function handleChangeField(e) {
     setField(e.currentTarget.value)
   }
@@ -33,6 +19,32 @@ function FormKana({ field, hand, setField, setHand }) {
     setHand('')
   }
 
+  const call = (word) => {
+    const [newField, newHand] = callWord(field, hand, word)
+    setField(newField)
+    setHand(newHand)
+  }
+
+  const render = () => (
+    <FormKana
+      field={field}
+      hand={hand}
+      handleChangeField={handleChangeField}
+      handleChangeHand={handleChangeHand}
+      handleClickClear={handleClickClear}
+    />
+  )
+
+  return [useDeferredValue(field), useDeferredValue(hand), call, render]
+}
+
+function FormKana({
+  field,
+  hand,
+  handleChangeField,
+  handleChangeHand,
+  handleClickClear,
+}) {
   // 空配列は true になることに注意
   const isValidField = !!normalizeKana(field)
   const isValidHand = !!normalizeKana(hand)
