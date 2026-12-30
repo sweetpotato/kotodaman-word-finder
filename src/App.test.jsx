@@ -14,8 +14,8 @@ afterEach(cleanup)
 test('デフォルトのレンダリング', () => {
   const { getByRole, getAllByRole } = defaultRender()
 
-  expect(getAllByRole('tab')).toHaveLength(2)
-  expect(getAllByRole('tabpanel')).toHaveLength(2)
+  expect(getAllByRole('tab')).toHaveLength(3)
+  expect(getAllByRole('tabpanel')).toHaveLength(3)
 
   expect(getByRole('tab', { selected: true })).toHaveTextContent('検索')
 })
