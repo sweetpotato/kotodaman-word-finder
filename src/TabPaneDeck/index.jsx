@@ -1,3 +1,4 @@
+import { useDeferredValue, useState } from 'react'
 import {
   Button,
   FloatingLabel,
@@ -6,9 +7,8 @@ import {
   Table,
   Tooltip,
 } from 'react-bootstrap'
-import { normalizeKana } from '../utils/kana'
-import { useDeferredValue, useState } from 'react'
 import { findWords } from '../utils/dict'
+import { normalizeKana } from '../utils/kana'
 
 function TabPaneDeck() {
   const [deck, setDeck] = useState('')
