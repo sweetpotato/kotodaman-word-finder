@@ -1,6 +1,7 @@
 import { Tab, Tabs } from 'react-bootstrap'
 import { countWords } from './utils/dict'
 import TabPaneSearch from './TabPaneSearch'
+import TabPaneDeck from './TabPaneDeck'
 
 function App() {
   return (
@@ -9,6 +10,9 @@ function App() {
       <Tabs defaultActiveKey="search">
         <Tab eventKey="search" title="検索">
           <TabPaneSearch />
+        </Tab>
+        <Tab eventKey="deck" title="デッキ">
+          <TabPaneDeck />
         </Tab>
         <Tab eventKey="help" title="ヘルプ" className="m-2">
           <h2>これは何？</h2>
