@@ -8,8 +8,8 @@
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test": "vitest",
-    "test-once": "vitest run"
+    "test": "vitest --no-isolate",
+    "test-once": "vitest run --no-isolate"
   },
   "dependencies": {
     "@kotodaman-unofficial/dictionary": "^0.1.1",
