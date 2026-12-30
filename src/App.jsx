@@ -20,16 +20,18 @@ function App() {
             <a href="https://www.daiso-syuppan.com/kotodaman/">
               カードゲームコトダマン
             </a>
-            向けのウェブアプリです。場と手札のひらがなを入力すると、それらで作れることばを探します。
+            向けの<b>非公式</b>
+            のウェブアプリです。場と手札のひらがなを入力すると、それらで作れることばを探します。
           </p>
           <p>
             辞書は「
             <a href="https://kotononomicon.vercel.app/">ことののみこん</a>
-            」さんと
+            」さんの
+            <a href="https://github.com/kotodaman-unofficial">プロジェクト</a>で
             <a href="https://github.com/kotodaman-unofficial/dictionary">
-              同じもの
+              公開されているもの
             </a>
-            を使っています。
+            を使っています。公式アプリゲームのコトダマン内で使える「ことば検索」とはヒットすることばが異なる可能性があることにご注意ください。
           </p>
           <p>ことばの数: {countWords()}</p>
           <h2>連絡先</h2>
