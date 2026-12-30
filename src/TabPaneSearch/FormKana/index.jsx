@@ -1,6 +1,6 @@
 import { useDeferredValue, useState } from 'react'
 import { callWord } from '../../utils/kana'
-import FormKana from './FormKoma'
+import FormKana from './FormKana'
 
 function useFormKana() {
   const [field, setField] = useState('')
