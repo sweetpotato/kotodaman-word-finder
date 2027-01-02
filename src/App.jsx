@@ -1,4 +1,4 @@
-import { Tab, Tabs } from 'react-bootstrap'
+import { OverlayTrigger, Tab, Tabs, Tooltip } from 'react-bootstrap'
 import { countWords } from './utils/dict'
 import TabPaneSearch from './TabPaneSearch'
 import TabPaneDeck from './TabPaneDeck'
@@ -33,7 +33,20 @@ function App() {
             </a>
             を使っています。公式アプリゲームのコトダマン内で使える「ことば検索」とはヒットすることばが異なる可能性があることにご注意ください。
           </p>
-          <p>ことばの数: {countWords()}</p>
+          <p>
+            ことばの数
+            <OverlayTrigger
+              overlay={(props) => (
+                <Tooltip {...props}>
+                  カードゲームコトダマンの標準的なデッキでは作れないことば
+                  (例：しんかんせん、てにをは) はあらかじめ除外しています。
+                </Tooltip>
+              )}
+            >
+              <span>ℹ️</span>
+            </OverlayTrigger>
+            : {countWords()}
+          </p>
           <h2>連絡先</h2>
           <h3>リポジトリ</h3>
           <p>
